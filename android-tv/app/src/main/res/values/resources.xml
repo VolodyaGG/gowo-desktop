@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Gowo TV</string>
+    <item type="id" name="web_view" />
+    <style name="GowoTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#131521</item>
+        <item name="android:colorAccent">#C2AAFF</item>
+        <item name="android:statusBarColor">#131521</item>
+        <item name="android:navigationBarColor">#131521</item>
+    </style>
+</resources>

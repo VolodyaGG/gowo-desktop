@@ -13,7 +13,30 @@
 
 Данные входа принимает сайт Gowo. В приложении поддерживается вход по email и паролю. Всплывающие окна Google OAuth отключены.
 
-## Сборка
+## Android TV
+
+[APK для Android TV](https://github.com/VolodyaGG/gowo-desktop/releases/tag/android-tv-v0.1.0) рассчитан на Android 6.0 и новее с системным WebView. Установите APK вручную или через ADB, затем откройте **Gowo TV** в списке приложений телевизора.
+
+```bash
+adb install -r gowo-tv-0.1.0.apk
+```
+
+- **Каталог** возвращает на главную страницу Gowo.
+- **Приглашение** открывает поле ввода ссылки на комнату.
+- **Курсор** включает указатель для веб-элементов, которые не получают фокус. Стрелки перемещают указатель, **OK** нажимает, **Назад** выключает режим.
+- **Назад** закрывает полноэкранный плеер или возвращает к предыдущей странице.
+
+ТВ-оболочка на Java использует Android WebView и тот же встроенный список блокировки, что и клиент на Rust для macOS. Android WebView применяет сетевые правила к исходным запросам ресурсов и запросам service worker на Android 7.0+. Перехват не видит URL назначения после перенаправления.
+
+Для сборки нужны JDK 17, Gradle 8.13, Android SDK Platform 36 и Build Tools 35.0.0. Укажите путь к SDK через `ANDROID_HOME`.
+
+```bash
+gradle -p android-tv :app:assembleRelease
+```
+
+Неподписанный APK появится в `android-tv/app/build/outputs/apk/release/`. Для локальной установки можно собрать `:app:assembleDebug` с отладочной подписью.
+
+## Сборка macOS
 
 Нужны macOS, Rust 1.93+, Xcode Command Line Tools и Python 3.
 
