@@ -25,17 +25,9 @@ staging="$(mktemp -d "$output/.packaging.XXXXXX")"
 trap 'rm -rf "$staging"' EXIT
 bundle="$staging/Gowo Desktop.app"
 contents="$bundle/Contents"
-install -d "$contents/MacOS" "$contents/Resources" "$staging/app.iconset"
+install -d "$contents/MacOS" "$contents/Resources"
 install -m 0755 "$target/release/gowo-desktop" "$contents/MacOS/gowo-desktop"
-
-for size in 16 32 128 256 512; do
-  sips -z "$size" "$size" "$project/icons/icon.png" \
-    --out "$staging/app.iconset/icon_${size}x${size}.png" >/dev/null
-  retina="$((size * 2))"
-  sips -z "$retina" "$retina" "$project/icons/icon.png" \
-    --out "$staging/app.iconset/icon_${size}x${size}@2x.png" >/dev/null
-done
-iconutil -c icns -o "$contents/Resources/icon.icns" "$staging/app.iconset"
+install -m 0644 "$project/icons/icon.icns" "$contents/Resources/icon.icns"
 
 python3 - "$project/tauri.conf.json" "$contents/Info.plist" <<'PY'
 import json
