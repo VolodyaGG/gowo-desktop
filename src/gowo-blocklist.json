@@ -56,7 +56,31 @@
     "action": { "type": "block" }
   },
   {
+    "trigger": { "url-filter": "^https?://s[.]amazon-adsystem[.]com/aax2/" },
+    "action": { "type": "block" }
+  },
+  {
+    "trigger": { "url-filter": "^https?://ads[.]pubmatic[.]com/AdServer/" },
+    "action": { "type": "block" }
+  },
+  {
+    "trigger": { "url-filter": "^https?://u[.]openx[.]net/w/" },
+    "action": { "type": "block" }
+  },
+  {
+    "trigger": { "url-filter": "^https?://fastlane[.]rubiconproject[.]com/a/api/" },
+    "action": { "type": "block" }
+  },
+  {
+    "trigger": { "url-filter": "^https?://sync[.]rtbhouse[.]com[:/]" },
+    "action": { "type": "block" }
+  },
+  {
+    "trigger": { "url-filter": "^https?://www[.]smartadserver[.]com/ac[?]" },
+    "action": { "type": "block" }
+  },
+  {
     "trigger": { "url-filter": ".*", "if-domain": ["*gowo.io"] },
-    "action": { "type": "css-display-none", "selector": "ins.adsbygoogle, [id^='google_ads_iframe'], [id^='yandex_rtb_'], [id^='adfox_']" }
+    "action": { "type": "css-display-none", "selector": "ins.adsbygoogle, [id^='google_ads_iframe'], [id^='yandex_rtb_'], [id^='adfox_'], app-adlook, app-adlook-flyroll" }
   }
 ]
