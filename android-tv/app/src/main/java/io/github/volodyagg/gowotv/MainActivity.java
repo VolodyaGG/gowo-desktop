@@ -151,6 +151,10 @@ public final class MainActivity extends Activity {
                 return !allowedPage(Uri.parse(url));
             }
 
+            @Override public void onPageCommitVisible(WebView view, String url) {
+                view.evaluateJavascript(filter.cosmeticScript(), null);
+            }
+
             @Override public void onPageFinished(WebView view, String url) {
                 view.evaluateJavascript(filter.cosmeticScript(), null);
             }
