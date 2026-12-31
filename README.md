@@ -15,10 +15,10 @@
 
 ## Android TV
 
-[APK для Android TV](https://github.com/VolodyaGG/gowo-desktop/releases/tag/android-tv-v0.1.1) рассчитан на Android 6.0 и новее с системным WebView. Установите APK вручную или через ADB, затем откройте **Gowo TV** в списке приложений телевизора.
+[APK для Android TV](https://github.com/VolodyaGG/gowo-desktop/releases/tag/android-tv-v0.1.4) рассчитан на Android 6.0 и новее с системным WebView. Установите APK вручную или через ADB, затем откройте **Gowo TV** в списке приложений телевизора.
 
 ```bash
-adb install -r gowo-tv-0.1.1.apk
+adb install -r gowo-tv-0.1.4.apk
 ```
 
 - **Каталог** возвращает на главную страницу Gowo.

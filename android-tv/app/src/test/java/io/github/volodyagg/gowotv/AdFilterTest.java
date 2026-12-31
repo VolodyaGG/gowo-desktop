@@ -40,6 +40,11 @@ public final class AdFilterTest {
     public void preservesPlayerResourcesAndUnrelatedUrls() {
         assertAllowed(
                 "https://gowo.io/api/rooms.json",
+                "https://gowo.io/my-rooms",
+                "https://gowo.io/youtube",
+                "https://api.gowo.io/api/current",
+                "https://api.gowo.io/api/auth/jwt",
+                "https://storage.gowo.io/api/",
                 "https://image.gowo.io/poster.png",
                 "https://rutube.ru/api/play/options/fixture/",
                 "https://graphicslab.io/sdk/v2/rendex-sdk.min.js",
